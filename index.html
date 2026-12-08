@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دفترنا | أول متوسط</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --accent: #0d9488;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: white;
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(30, 58, 138, 0.2);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      backdrop-filter: blur(6px);
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      opacity: 0.88;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--primary);
+    }
+
+    .btn-white:hover:not(:disabled) {
+      background: #f1f5f9;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-outline {
+      background: white;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+
+    /* Announcements Banner */
+    .announcements-bar {
+      background: var(--warning-bg);
+      border: 1px solid #fde68a;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .announcements-bar.active {
+      display: block;
+    }
+
+    .ann-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-weight: 800;
+      color: #92400e;
+      font-size: 0.95rem;
+    }
+
+    .ann-item {
+      background: white;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-right: 4px solid var(--warning);
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.22);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--surface);
+      padding: 14px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .input, select, textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--surface-soft);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input:focus, select:focus, textarea:focus {
+      border-color: var(--primary-light);
+      background: white;
+    }
+
+    .filter-bar .input {
+      flex: 2;
+      min-width: 200px;
+    }
+
+    .filter-bar select {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--primary-bg);
+      color: var(--primary);
+    }
+
+    .badge-teal {
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+
+    .badge-red {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .card-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .card-body {
+      font-size: 0.94rem;
+      color: #334155;
+      white-space: pre-line;
+    }
+
+    .card-images {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .card-images img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Admin Panel Box */
+    .admin-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .admin-box h3 {
+      margin-bottom: 14px;
+      font-size: 1.1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: white;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .close-btn {
+      background: var(--surface-soft);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Image Lightbox */
+    .lightbox-img {
+      max-width: 95vw;
+      max-height: 88vh;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    /* Empty State & Loader */
+    .empty-state {
+      text-align: center;
+      padding: 45px 20px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: white;
+      padding: 11px 22px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      z-index: 2000;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      display: none;
+    }
+
+    .preview-grid {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .preview-grid img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">📘</div>
+      <div>
+        <h1>دفترنا | أول متوسط</h1>
+        <p id="roleSubtitle">التوثيق اليومي للدروس والواجبات والملخصات</p>
+      </div>
+    </div>
+    <div class="header-actions" id="authHeaderArea">
+      <button class="btn btn-white btn-sm" onclick="openModal('loginModal')">🔐 دخول المشرفين</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- التنبيهات والإعلانات العاجلة -->
+  <div class="announcements-bar" id="announcementsBar">
+    <div class="ann-header">
+      <span>📢 تنبيهات وإعلانات الفصل</span>
+    </div>
+    <div id="announcementsList"></div>
+  </div>
+
+  <!-- التبويبات الرئيسية -->
+  <div class="tabs" id="mainTabs">
+    <button class="tab-btn active" data-tab="lessons" onclick="switchTab('lessons')">📚 الدروس اليومية</button>
+    <button class="tab-btn" data-tab="assignments" onclick="switchTab('assignments')">📝 الواجبات</button>
+    <button class="tab-btn" data-tab="exams" onclick="switchTab('exams')">📅 جدول الاختبارات</button>
+    <button class="tab-btn" id="adminTabBtn" style="display:none;" data-tab="admin" onclick="switchTab('admin')">⚙️ لوحة الإدارة</button>
+  </div>
+
+  <!-- قسم الدروس -->
+  <section id="tab-lessons">
+    <div class="filter-bar">
+      <input type="text" id="searchInput" class="input" placeholder="🔍 ابحث بعنوان الدرس أو الشرح..." oninput="renderLessons()">
+      <select id="subjectFilter" onchange="renderLessons()">
+        <option value="all">جميع المواد الدراسية</option>
+      </select>
+      <button class="btn btn-primary" id="addLessonBtn" style="display:none;" onclick="openModal('lessonModal')">➕ إضافة درس جديد</button>
+    </div>
+    <div class="grid" id="lessonsGrid">
+      <div class="empty-state">جاري تحميل الدروس...</div>
+    </div>
+  </section>
+
+  <!-- قسم الواجبات -->
+  <section id="tab-assignments" style="display:none;">
+    <div class="filter-bar" style="justify-content: space-between;">
+      <strong>📝 قائمة الواجبات المطلوبة</strong>
+      <button class="btn btn-primary btn-sm" id="addAssignmentBtn" style="display:none;" onclick="openModal('assignmentModal')">➕ إضافة واجب</button>
+    </div>
+    <div class="grid" id="assignmentsGrid"></div>
+  </section>
+
+  <!-- قسم الاختبارات -->
+  <section id="tab-exams" style="display:none;">
+    <div class="filter-bar" style="justify-content: space-between;">
+      <strong>📅 مواعيد الاختبارات القادمة</strong>
+      <button class="btn btn-primary btn-sm" id="addExamBtn" style="display:none;" onclick="openModal('examModal')">➕ إضافة اختبار</button>
+    </div>
+    <div class="grid" id="examsGrid"></div>
+  </section>
+
+  <!-- لوحة الإدارة -->
+  <section id="tab-admin" style="display:none;">
+    <!-- إعلانات الفصل -->
+    <div class="admin-box">
+      <h3>📢 نشر إعلان أو تنبيه للفصل</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <input type="text" id="annText" class="input" placeholder="اكتب نص التنبيه هنا (مثلاً: غدًا إحضار كتاب النشاط)...">
+        </div>
+        <div>
+          <button class="btn btn-primary" onclick="addAnnouncement()">نشر التنبيه</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- إدارة المواد (للمشرف العام فقط) -->
+    <div class="admin-box" id="subjectsAdminBox" style="display:none;">
+      <h3>📚 إدارة المواد الدراسية</h3>
+      <div class="form-row" style="margin-bottom: 14px;">
+        <input type="text" id="newSubjectName" class="input" placeholder="اسم المادة الجديدة (مثلاً: العلوم، الرياضيات...)">
+        <button class="btn btn-primary" onclick="addSubject()">➕ إضافة مادة</button>
+      </div>
+      <div id="adminSubjectsList"></div>
+    </div>
+
+    <!-- إدارة المحررين والمشرفين (للمشرف العام فقط) -->
+    <div class="admin-box" id="editorsAdminBox" style="display:none;">
+      <h3>👥 إدارة المشرفين المساعدين (المحررين)</h3>
+      <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 12px;">
+        لإضافة مشرف مساعد: اطلب منه تسجيل الدخول في الموقع، ثم انسخ رمز <strong>UID</strong> الخاص به من خانة حسابه بالأعلى وأضفه هنا:
+      </p>
+      <div class="form-row" style="margin-bottom: 14px;">
+        <input type="text" id="editorUidInput" class="input" placeholder="رمز UID الخاص بالمشرف">
+        <input type="text" id="editorNameInput" class="input" placeholder="اسم المشرف (مثلاً: الطالب أحمد)">
+        <button class="btn btn-primary" onclick="addEditor()">تفعيل كمشرف</button>
+      </div>
+      <div id="adminEditorsList"></div>
+    </div>
+
+    <!-- النسخ الاحتياطي -->
+    <div class="admin-box">
+      <h3>💾 النسخ الاحتياطي وتصدير البيانات</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">
+        احفظ نسخة احتياطية كاملة من جميع الدروس والواجبات والاختبارات على جهازك بضغطة زر.
+      </p>
+      <button class="btn btn-outline" onclick="exportBackup()">⬇️ تحميل نسخة احتياطية (JSON)</button>
+    </div>
+  </section>
+</div>
+
+<!-- نافذة تسجيل الدخول -->
+<div class="modal-backdrop" id="loginModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>🔐 تسجيل دخول المشرفين</h3>
+      <button class="close-btn" onclick="closeModal('loginModal')">×</button>
+    </div>
+    <button class="btn btn-outline" style="width:100%; margin-bottom: 14px; padding: 12px;" onclick="loginWithGoogle()">
+      <span>🔵 الدخول السريع بحساب Google</span>
+    </button>
+    <div style="text-align:center; color: var(--text-muted); font-size:0.85rem; margin-bottom: 14px;">— أو عبر البريد الإلكتروني وكلمة المرور —</div>
+    <div class="form-group">
+      <label>البريد الإلكتروني</label>
+      <input type="email" id="loginEmail" class="input" placeholder="example@gmail.com">
+    </div>
+    <div class="form-group">
+      <label>كلمة المرور</label>
+      <input type="password" id="loginPassword" class="input" placeholder="••••••••">
+    </div>
+    <button class="btn btn-primary" style="width:100%; margin-top: 6px;" onclick="loginWithEmail()">دخول</button>
+  </div>
+</div>
+
+<!-- نافذة إضافة درس -->
+<div class="modal-backdrop" id="lessonModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>📚 إضافة درس يومي جديد</h3>
+      <button class="close-btn" onclick="closeModal('lessonModal')">×</button>
+    </div>
+    <div class="form-group">
+      <label>المادة الدراسية *</label>
+      <select id="lessonSubject"></select>
+    </div>
+    <div class="form-group">
+      <label>عنوان الدرس *</label>
+      <input type="text" id="lessonTitle" class="input" placeholder="مثلاً: الخلية النباتية والحيوانية">
+    </div>
+    <div class="form-group">
+      <label>ملخص الدرس / ما تم شرحه في الحصة *</label>
+      <textarea id="lessonContent" rows="4" class="input" placeholder="اكتب أهم النقاط، أرقام الصفحات، أو ملاحظات المعلم..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>إرفاق صور السبورة أو الدفتر (يتم ضغطها تلقائيًا - حد أقصى 3 صور)</label>
+      <input type="file" id="lessonImages" accept="image/*" multiple class="input" onchange="handleImageSelection(event)">
+      <div class="preview-grid" id="imagePreviewGrid"></div>
+    </div>
+    <button class="btn btn-primary" id="saveLessonBtn" style="width:100%;" onclick="saveLesson()">💾 حفظ ونشر الدرس</button>
+  </div>
+</div>
+
+<!-- نافذة إضافة واجب -->
+<div class="modal-backdrop" id="assignmentModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>📝 إضافة واجب جديد</h3>
+      <button class="close-btn" onclick="closeModal('assignmentModal')">×</button>
+    </div>
+    <div class="form-group">
+      <label>المادة الدراسية</label>
+      <select id="assignSubject"></select>
+    </div>
+    <div class="form-group">
+      <label>تفاصيل الواجب *</label>
+      <textarea id="assignDetails" rows="3" class="input" placeholder="مثلاً: حل تمرين 1 و 2 صفحة 45 في الدفتر"></textarea>
+    </div>
+    <div class="form-group">
+      <label>موعد التسليم</label>
+      <input type="date" id="assignDueDate" class="input">
+    </div>
+    <button class="btn btn-primary" style="width:100%;" onclick="saveAssignment()">حفظ الواجب</button>
+  </div>
+</div>
+
+<!-- نافذة إضافة اختبار -->
+<div class="modal-backdrop" id="examModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>📅 إضافة موعد اختبار</h3>
+      <button class="close-btn" onclick="closeModal('examModal')">×</button>
+    </div>
+    <div class="form-group">
+      <label>المادة الدراسية</label>
+      <select id="examSubject"></select>
+    </div>
+    <div class="form-group">
+      <label>عنوان الاختبار ومواضيع المذاكرة *</label>
+      <textarea id="examTopics" rows="3" class="input" placeholder="مثلاً: اختبار الفترة الأولى - الفصل الأول والثاني من صفحة 10 إلى 38"></textarea>
+    </div>
+    <div class="form-group">
+      <label>تاريخ الاختبار *</label>
+      <input type="date" id="examDate" class="input">
+    </div>
+    <button class="btn btn-primary" style="width:100%;" onclick="saveExam()">حفظ الاختبار</button>
+  </div>
+</div>
+
+<!-- نافذة تكبير الصور -->
+<div class="modal-backdrop" id="lightboxModal" onclick="closeModal('lightboxModal')">
+  <img id="lightboxImg" class="lightbox-img" src="" alt="صورة الدرس">
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getAuth,
+    onAuthStateChanged,
+    signInWithPopup,
+    GoogleAuthProvider,
+    signInWithEmailAndPassword,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getFirestore,
+    collection,
+    doc,
+    getDoc,
+    setDoc,
+    addDoc,
+    deleteDoc,
+    onSnapshot,
+    query,
+    orderBy,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCxVmtB12dDTF_-4E2jfRMIgmhPtVC0tqA",
+    authDomain: "daftrun-b4c12.firebaseapp.com",
+    projectId: "daftrun-b4c12",
+    storageBucket: "daftrun-b4c12.firebasestorage.app",
+    messagingSenderId: "78596517227",
+    appId: "1:78596517227:web:72dcda36b9672fb317702e",
+    measurementId: "G-S2FZCZVFPT"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let currentUser = null;
+  let isAdmin = false;
+  let isEditor = false;
+  let subjectsData = [];
+  let lessonsData = [];
+  let assignmentsData = [];
+  let examsData = [];
+  let announcementsData = [];
+  let editorsData = [];
+  let compressedImagesBase64 = [];
+
+  window.showToast = (msg) => {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 3200);
+  };
+
+  window.openModal = (id) => document.getElementById(id).classList.add('open');
+  window.closeModal = (id) => document.getElementById(id).classList.remove('open');
+
+  window.viewImage = (src) => {
+    document.getElementById('lightboxImg').src = src;
+    openModal('lightboxModal');
+  };
+
+  window.switchTab = (tabName) => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector(`.tab-btn[data-tab="${tabName}"]`).classList.add('active');
+    ['lessons', 'assignments', 'exams', 'admin'].forEach(t => {
+      document.getElementById(`tab-${t}`).style.display = (t === tabName) ? 'block' : 'none';
+    });
+  };
+
+  window.handleImageSelection = async (event) => {
+    const files = Array.from(event.target.files).slice(0, 3);
+    compressedImagesBase64 = [];
+    const preview = document.getElementById('imagePreviewGrid');
+    preview.innerHTML = '<span style="font-size:0.85rem;color:#64748b;">جاري ضغط الصور...</span>';
+
+    for (const file of files) {
+      const base64 = await compressImage(file, 900, 0.68);
+      compressedImagesBase64.push(base64);
+    }
+
+    preview.innerHTML = compressedImagesBase64.map(src => `<img src="${src}">`).join('');
+  };
+
+  function compressImage(file, maxWidth, quality) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let width = img.width;
+          let height = img.height;
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  window.loginWithGoogle = async () => {
+    try {
+      const provider = new GoogleAuthProvider();
+      await signInWithPopup(auth, provider);
+      closeModal('loginModal');
+      showToast('تم تسجيل الدخول بنجاح');
+    } catch (err) {
+      alert('تعذر تسجيل الدخول بقوقل: ' + err.message);
+    }
+  };
+
+  window.loginWithEmail = async () => {
+    const email = document.getElementById('loginEmail').value.trim();
+    const pass = document.getElementById('loginPassword').value;
+    if (!email || !pass) return showToast('أدخل البريد الإلكتروني وكلمة المرور');
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+      closeModal('loginModal');
+      showToast('تم تسجيل الدخول بنجاح');
+    } catch (err) {
+      alert('بيانات الدخول غير صحيحة: ' + err.message);
+    }
+  };
+
+  window.logoutUser = async () => {
+    await signOut(auth);
+    showToast('تم تسجيل الخروج');
+  };
+
+  window.copyUid = (uid) => {
+    navigator.clipboard.writeText(uid);
+    showToast('تم نسخ رمز UID الخاص بك');
+  };
+
+  onAuthStateChanged(auth, async (user) => {
+    currentUser = user;
+    isAdmin = false;
+    isEditor = false;
+
+    if (user) {
+      const adminRef = doc(db, 'config', 'admin');
+      const adminSnap = await getDoc(adminRef);
+
+      if (!adminSnap.exists()) {
+        await setDoc(adminRef, {
+          uid: user.uid,
+          email: user.email || '',
+          name: user.displayName || 'المشرف العام',
+          createdAt: serverTimestamp()
+        });
+        isAdmin = true;
+        isEditor = true;
+        await seedDefaultSubjects();
+        showToast('🎉 تم تعيينك كمشرف عام للموقع!');
+      } else if (adminSnap.data().uid === user.uid) {
+        isAdmin = true;
+        isEditor = true;
+      } else {
+        const editorRef = doc(db, 'editors', user.uid);
+        const editorSnap = await getDoc(editorRef);
+        if (editorSnap.exists() && editorSnap.data().active === true) {
+          isEditor = true;
+        }
+      }
+    }
+
+    updateUIForRole();
+  });
+
+  async function seedDefaultSubjects() {
+    const defaults = ['الرياضيات', 'العلوم', 'لغتي الخالدة', 'الدراسات الإسلامية', 'اللغة الإنجليزية', 'الدراسات الاجتماعية', 'المهارات الرقمية'];
+    for (const name of defaults) {
+      await addDoc(collection(db, 'subjects'), { name });
+    }
+  }
+
+  function updateUIForRole() {
+    const headerArea = document.getElementById('authHeaderArea');
+    const roleSub = document.getElementById('roleSubtitle');
+
+    if (!currentUser) {
+      headerArea.innerHTML = `<button class="btn btn-white btn-sm" onclick="openModal('loginModal')">🔐 دخول المشرفين</button>`;
+      roleSub.textContent = 'التوثيق اليومي للدروس والواجبات والملخصات';
+    } else {
+      const roleLabel = isAdmin ? '👑 مشرف عام' : (isEditor ? '✍️ مشرف مساعد' : '👤 زائر مسجل');
+      roleSub.textContent = `مرحبًا ${currentUser.displayName || currentUser.email} (${roleLabel})`;
+      headerArea.innerHTML = `
+        <button class="btn btn-ghost btn-sm" onclick="copyUid('${currentUser.uid}')" title="نسخ رمز المعرف">🆔 UID</button>
+        <button class="btn btn-white btn-sm" onclick="logoutUser()">خروج</button>
+      `;
+    }
+
+    document.getElementById('addLessonBtn').style.display = isEditor ? 'inline-flex' : 'none';
+    document.getElementById('addAssignmentBtn').style.display = isEditor ? 'inline-flex' : 'none';
+    document.getElementById('addExamBtn').style.display = isEditor ? 'inline-flex' : 'none';
+    document.getElementById('adminTabBtn').style.display = isEditor ? 'inline-block' : 'none';
+    document.getElementById('subjectsAdminBox').style.display = isAdmin ? 'block' : 'none';
+    document.getElementById('editorsAdminBox').style.display = isAdmin ? 'block' : 'none';
+
+    renderLessons();
+    renderAssignments();
+    renderExams();
+    renderAnnouncements();
+    if (isAdmin) listenEditors();
+  }
+
+  onSnapshot(collection(db, 'subjects'), (snap) => {
+    subjectsData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    populateSubjectSelects();
+    renderAdminSubjects();
+  });
+
+  onSnapshot(query(collection(db, 'lessons'), orderBy('createdAt', 'desc')), (snap) => {
+    lessonsData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderLessons();
+  });
+
+  onSnapshot(query(collection(db, 'assignments'), orderBy('createdAt', 'desc')), (snap) => {
+    assignmentsData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderAssignments();
+  });
+
+  onSnapshot(query(collection(db, 'exams'), orderBy('date', 'asc')), (snap) => {
+    examsData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderExams();
+  });
+
+  onSnapshot(query(collection(db, 'announcements'), orderBy('createdAt', 'desc')), (snap) => {
+    announcementsData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderAnnouncements();
+  });
+
+  function listenEditors() {
+    onSnapshot(collection(db, 'editors'), (snap) => {
+      editorsData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderAdminEditors();
+    });
+  }
+
+  function populateSubjectSelects() {
+    const filter = document.getElementById('subjectFilter');
+    const currentFilter = filter.value;
+    filter.innerHTML = '<option value="all">جميع المواد الدراسية</option>' +
+      subjectsData.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+    filter.value = currentFilter || 'all';
+
+    const optionsHtml = subjectsData.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+    document.getElementById('lessonSubject').innerHTML = optionsHtml || '<option value="عام">عام</option>';
+    document.getElementById('assignSubject').innerHTML = optionsHtml || '<option value="عام">عام</option>';
+    document.getElementById('examSubject').innerHTML = optionsHtml || '<option value="عام">عام</option>';
+  }
+
+  window.renderLessons = () => {
+    const grid = document.getElementById('lessonsGrid');
+    const search = document.getElementById('searchInput').value.trim().toLowerCase();
+    const subject = document.getElementById('subjectFilter').value;
+
+    const filtered = lessonsData.filter(l => {
+      const matchSub = subject === 'all' || l.subject === subject;
+      const matchSearch = !search ||
+        (l.title && l.title.toLowerCase().includes(search)) ||
+        (l.content && l.content.toLowerCase().includes(search));
+      return matchSub && matchSearch;
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="empty-state">لا توجد دروس مسجلة مطابقة للبحث حالياً 📭</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(l => {
+      const dateStr = l.createdAt?.toDate ? l.createdAt.toDate().toLocaleDateString('ar-SA') : 'اليوم';
+      const imgsHtml = (l.images && l.images.length)
+        ? `<div class="card-images">${l.images.map(img => `<img src="${img}" onclick="viewImage('${img}')" loading="lazy">`).join('')}</div>`
+        : '';
+      const canDelete = isAdmin || (isEditor && currentUser && l.authorUid === currentUser.uid);
+
+      return `
+        <div class="card">
+          <div class="card-top">
+            <span class="badge">${l.subject || 'عام'}</span>
+            <span class="card-date">${dateStr}</span>
+          </div>
+          <div class="card-title">${escapeHtml(l.title)}</div>
+          <div class="card-body">${escapeHtml(l.content)}</div>
+          ${imgsHtml}
+          <div class="card-footer">
+            <span>✍️ ${escapeHtml(l.authorName || 'المشرف')}</span>
+            ${canDelete ? `<button class="btn btn-danger btn-sm" onclick="deleteDocItem('lessons', '${l.id}')">حذف</button>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  };
+
+  window.saveLesson = async () => {
+    const subject = document.getElementById('lessonSubject').value;
+    const title = document.getElementById('lessonTitle').value.trim();
+    const content = document.getElementById('lessonContent').value.trim();
+
+    if (!title || !content) return showToast('يرجى كتابة عنوان الدرس والملخص');
+
+    const btn = document.getElementById('saveLessonBtn');
+    btn.disabled = true;
+    btn.textContent = 'جاري الحفظ...';
+
+    try {
+      await addDoc(collection(db, 'lessons'), {
+        subject,
+        title,
+        content,
+        images: compressedImagesBase64,
+        authorUid: currentUser.uid,
+        authorName: currentUser.displayName || currentUser.email || 'المشرف',
+        createdAt: serverTimestamp()
+      });
+
+      document.getElementById('lessonTitle').value = '';
+      document.getElementById('lessonContent').value = '';
+      document.getElementById('lessonImages').value = '';
+      document.getElementById('imagePreviewGrid').innerHTML = '';
+      compressedImagesBase64 = [];
+      closeModal('lessonModal');
+      showToast('✅ تم نشر الدرس بنجاح');
+    } catch (err) {
+      alert('حدث خطأ أثناء الحفظ: ' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '💾 حفظ ونشر الدرس';
+    }
+  };
+
+  window.renderAssignments = () => {
+    const grid = document.getElementById('assignmentsGrid');
+    if (assignmentsData.length === 0) {
+      grid.innerHTML = `<div class="empty-state">لا توجد واجبات مسجلة حالياً 🎉</div>`;
+      return;
+    }
+
+    grid.innerHTML = assignmentsData.map(a => `
+      <div class="card">
+        <div class="card-top">
+          <span class="badge badge-teal">${a.subject}</span>
+          <span class="card-date">التسليم: ${a.dueDate || 'غير محدد'}</span>
+        </div>
+        <div class="card-body">${escapeHtml(a.details)}</div>
+        <div class="card-footer">
+          <span>أضيف بواسطة: ${escapeHtml(a.authorName || 'المشرف')}</span>
+          ${isEditor ? `<button class="btn btn-danger btn-sm" onclick="deleteDocItem('assignments', '${a.id}')">حذف</button>` : ''}
+        </div>
+      </div>
+    `).join('');
+  };
+
+  window.saveAssignment = async () => {
+    const subject = document.getElementById('assignSubject').value;
+    const details = document.getElementById('assignDetails').value.trim();
+    const dueDate = document.getElementById('assignDueDate').value;
+    if (!details) return showToast('اكتب تفاصيل الواجب');
+
+    await addDoc(collection(db, 'assignments'), {
+      subject,
+      details,
+      dueDate,
+      authorName: currentUser.displayName || currentUser.email || 'المشرف',
+      createdAt: serverTimestamp()
+    });
+    document.getElementById('assignDetails').value = '';
+    closeModal('assignmentModal');
+    showToast('✅ تم إضافة الواجب');
+  };
+
+  window.renderExams = () => {
+    const grid = document.getElementById('examsGrid');
+    if (examsData.length === 0) {
+      grid.innerHTML = `<div class="empty-state">لا توجد اختبارات مجدولة حالياً 📅</div>`;
+      return;
+    }
+
+    grid.innerHTML = examsData.map(e => `
+      <div class="card">
+        <div class="card-top">
+          <span class="badge badge-red">${e.subject}</span>
+          <span class="card-date">📆 ${e.date}</span>
+        </div>
+        <div class="card-body">${escapeHtml(e.topics)}</div>
+        <div class="card-footer">
+          <span>بالتوفيق لأبطال أول متوسط</span>
+          ${isEditor ? `<button class="btn btn-danger btn-sm" onclick="deleteDocItem('exams', '${e.id}')">حذف</button>` : ''}
+        </div>
+      </div>
+    `).join('');
+  };
+
+  window.saveExam = async () => {
+    const subject = document.getElementById('examSubject').value;
+    const topics = document.getElementById('examTopics').value.trim();
+    const date = document.getElementById('examDate').value;
+    if (!topics || !date) return showToast('أدخل مواضيع الاختبار والتاريخ');
+
+    await addDoc(collection(db, 'exams'), {
+      subject,
+      topics,
+      date,
+      createdAt: serverTimestamp()
+    });
+    document.getElementById('examTopics').value = '';
+    closeModal('examModal');
+    showToast('✅ تم إضافة الاختبار');
+  };
+
+  window.renderAnnouncements = () => {
+    const bar = document.getElementById('announcementsBar');
+    const list = document.getElementById('announcementsList');
+    if (announcementsData.length === 0) {
+      bar.classList.remove('active');
+      return;
+    }
+    bar.classList.add('active');
+    list.innerHTML = announcementsData.map(ann => `
+      <div class="ann-item">
+        <span>${escapeHtml(ann.text)}</span>
+        ${isEditor ? `<button class="btn btn-danger btn-sm" onclick="deleteDocItem('announcements', '${ann.id}')">حذف</button>` : ''}
+      </div>
+    `).join('');
+  };
+
+  window.addAnnouncement = async () => {
+    const text = document.getElementById('annText').value.trim();
+    if (!text) return showToast('اكتب نص التنبيه أولاً');
+    await addDoc(collection(db, 'announcements'), {
+      text,
+      createdAt: serverTimestamp()
+    });
+    document.getElementById('annText').value = '';
+    showToast('✅ تم نشر التنبيه');
+  };
+
+  window.addSubject = async () => {
+    const name = document.getElementById('newSubjectName').value.trim();
+    if (!name) return;
+    await addDoc(collection(db, 'subjects'), { name });
+    document.getElementById('newSubjectName').value = '';
+    showToast('✅ تمت إضافة المادة');
+  };
+
+  function renderAdminSubjects() {
+    const el = document.getElementById('adminSubjectsList');
+    if (!el) return;
+    el.innerHTML = subjectsData.map(s => `
+      <div class="list-item">
+        <strong>${escapeHtml(s.name)}</strong>
+        <button class="btn btn-danger btn-sm" onclick="deleteDocItem('subjects', '${s.id}')">حذف</button>
+      </div>
+    `).join('');
+  }
+
+  window.addEditor = async () => {
+    const uid = document.getElementById('editorUidInput').value.trim();
+    const name = document.getElementById('editorNameInput').value.trim() || 'مشرف مساعد';
+    if (!uid) return showToast('أدخل رمز UID الخاص بالمشرف');
+
+    await setDoc(doc(db, 'editors', uid), {
+      name,
+      active: true,
+      addedAt: serverTimestamp()
+    });
+    document.getElementById('editorUidInput').value = '';
+    document.getElementById('editorNameInput').value = '';
+    showToast('✅ تم تفعيل المشرف المساعد');
+  };
+
+  function renderAdminEditors() {
+    const el = document.getElementById('adminEditorsList');
+    if (!el) return;
+    el.innerHTML = editorsData.map(ed => `
+      <div class="list-item">
+        <div>
+          <strong>${escapeHtml(ed.name)}</strong>
+          <div style="font-size:0.75rem;color:#64748b;">UID: ${ed.id}</div>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="deleteDocItem('editors', '${ed.id}')">إزالة الصلاحية</button>
+      </div>
+    `).join('');
+  }
+
+  window.deleteDocItem = async (colName, docId) => {
+    if (!confirm('هل أنت متأكد من الحذف؟')) return;
+    await deleteDoc(doc(db, colName, docId));
+    showToast('🗑️ تم الحذف');
+  };
+
+  window.exportBackup = () => {
+    const backup = {
+      exportedAt: new Date().toISOString(),
+      subjects: subjectsData,
+      lessons: lessonsData,
+      assignments: assignmentsData,
+      exams: examsData,
+      announcements: announcementsData
+    };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `daftrun-backup-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    showToast('⬇️ تم تحميل النسخة الاحتياطية');
+  };
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  }
+</script>
+</body>
+</html>
