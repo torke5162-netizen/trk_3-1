@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>دفترنا | أول متوسط</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="دفترنا" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #162033;
+      --card-hover: #1e293b;
+      --border: #2a3950;
+      --primary: #2563eb;
+      --primary-light: #3b82f6;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .status-pill {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      font-size: 12px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+
+    .container { max-width: 600px; margin: 0 auto; padding: 16px; }
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero Card */
+    .hero {
+      background: linear-gradient(135deg, #162033, #1e293b);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .hero h1 { font-size: 21px; font-weight: 800; margin-bottom: 6px; }
+    .hero p { font-size: 13.5px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--primary); color: #fff; border: none;
+      padding: 12px 18px; border-radius: 12px;
+      font-size: 15px; font-weight: 700; cursor: pointer; width: 100%;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-outline {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+    }
+    .btn-danger { background: var(--danger); }
+
+    /* Grid Menu */
+    .section-title { font-size: 16px; font-weight: 800; margin: 18px 0 12px; display: flex; justify-content: space-between; align-items: center; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; cursor: pointer; transition: 0.15s;
+    }
+    .grid-card:active { background: var(--card-hover); transform: scale(0.98); }
+    .grid-card .icon { font-size: 26px; margin-bottom: 8px; display: block; }
+    .grid-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 3px; }
+    .grid-card p { font-size: 12px; color: var(--muted); }
+
+    /* Cards & Lists */
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; margin-bottom: 12px;
+    }
+    .empty-state { text-align: center; color: var(--muted); padding: 24px 12px; font-size: 14px; }
+
+    /* Chat */
+    .channels { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 10px; }
+    .ch-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .ch-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .chat-box {
+      height: calc(100vh - 260px); min-height: 320px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 10px; padding: 8px 4px;
+    }
+    .msg {
+      max-width: 82%; background: var(--card); border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 16px; align-self: flex-start;
+    }
+    .msg.mine { background: #1d4ed8; border-color: #2563eb; align-self: flex-end; }
+    .msg-meta { font-size: 11px; color: #cbd5e1; font-weight: 700; margin-bottom: 4px; display: flex; justify-content: space-between; gap: 10px; }
+    .msg-text { font-size: 14.5px; line-height: 1.5; word-break: break-word; }
+    .chat-input-row {
+      position: fixed; bottom: 68px; left: 0; right: 0;
+      background: var(--bg); border-top: 1px solid var(--border);
+      padding: 10px 14px; display: flex; gap: 8px; max-width: 600px; margin: 0 auto;
+    }
+    input, textarea, select {
+      width: 100%; background: var(--card); border: 1px solid var(--border);
+      color: var(--text); padding: 11px 14px; border-radius: 12px; font-size: 14px; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--primary-light); }
+
+    /* Polls */
+    .poll-opt {
+      background: #0f172a; border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 14px; margin-top: 8px; cursor: pointer; position: relative; overflow: hidden;
+    }
+    .poll-bar {
+      position: absolute; top: 0; right: 0; bottom: 0;
+      background: rgba(37, 99, 235, 0.28); z-index: 0; transition: width 0.3s;
+    }
+    .poll-opt-content { position: relative; z-index: 1; display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 66px;
+      background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 60;
+    }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 11px; font-weight: 700; gap: 3px; cursor: pointer; border: none; background: none;
+    }
+    .nav-item span.ico { font-size: 20px; }
+    .nav-item.active { color: var(--primary-light); }
+
+    /* Modal / Admin */
+    .badge-admin { background: #f59e0b; color: #000; font-size: 10px; padding: 2px 6px; border-radius: 6px; font-weight: 800; }
+    .del-btn { color: #f87171; background: none; border: none; font-size: 12px; cursor: pointer; margin-right: 8px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">📘</div>
+      <span>دفترنا | أول متوسط</span>
+    </div>
+    <div class="status-pill"><span class="dot"></span> <span id="onlineCount">1 متصل الآن</span></div>
+  </header>
+
+  <main class="container">
+    <!-- 1. الرئيسية -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <h1>أهلاً بك في دفترنا 👋</h1>
+        <p>منصة طلاب أول متوسط للدردشة الفورية، متابعة الدروس والواجبات، والتصويت التفاعلي.</p>
+        <button class="btn" onclick="switchView('chat')">💬 ادخل الدردشة الآن</button>
+      </div>
+
+      <div class="section-title">الأقسام الرئيسية</div>
+      <div class="grid">
+        <div class="grid-card" onclick="switchView('chat')">
+          <span class="icon">💬</span>
+          <h3>الدردشة العامة</h3>
+          <p>تحدث مع زملائك مباشرة</p>
+        </div>
+        <div class="grid-card" onclick="switchView('polls')">
+          <span class="icon">📊</span>
+          <h3>التصويت والنقاشات</h3>
+          <p>صوّت وشارك رأيك</p>
+        </div>
+        <div class="grid-card" onclick="switchView('lessons')">
+          <span class="icon">📚</span>
+          <h3>الدروس والملخصات</h3>
+          <p>شرح الحصص والملخصات</p>
+        </div>
+        <div class="grid-card" onclick="switchView('homework')">
+          <span class="icon">📝</span>
+          <h3>الواجبات</h3>
+          <p>المهام ومواعيد التسليم</p>
+        </div>
+        <div class="grid-card" onclick="switchView('announcements')">
+          <span class="icon">📢</span>
+          <h3>الإعلانات</h3>
+          <p>تنبيهات الإدارة المهمة</p>
+        </div>
+        <div class="grid-card" onclick="switchView('exams')">
+          <span class="icon">📅</span>
+          <h3>الاختبارات</h3>
+          <p>جدول الاختبارات القادمة</p>
+        </div>
+        <div class="grid-card" onclick="switchView('archive')">
+          <span class="icon">🗄️</span>
+          <h3>الأرشيف</h3>
+          <p>الدروس والأسئلة السابقة</p>
+        </div>
+        <div class="grid-card" onclick="switchView('profile')">
+          <span class="icon">👤</span>
+          <h3>حسابي</h3>
+          <p>الاسم والإدارة</p>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <span>📢 آخر الإعلانات</span>
+        <small style="color:#60a5fa;cursor:pointer" onclick="switchView('announcements')">عرض الكل</small>
+      </div>
+      <div id="home-announcements" class="card empty-state">لا توجد إعلانات حالياً</div>
+
+      <div class="section-title">
+        <span>📊 أحدث التصويتات</span>
+        <small style="color:#60a5fa;cursor:pointer" onclick="switchView('polls')">عرض الكل</small>
+      </div>
+      <div id="home-polls" class="card empty-state">لا توجد تصويتات مطروحة حالياً</div>
+    </section>
+
+    <!-- 2. الدردشة -->
+    <section id="view-chat" class="view">
+      <div class="channels">
+        <button class="ch-btn active" onclick="setChannel('general', this)">💬 الدردشة العامة</button>
+        <button class="ch-btn" onclick="setChannel('questions', this)">❓ الأسئلة</button>
+        <button class="ch-btn" onclick="setChannel('homework_chat', this)">📝 نقاش الواجبات</button>
+      </div>
+      <div id="chatBox" class="chat-box"></div>
+      <div class="chat-input-row">
+        <input type="text" id="msgInput" placeholder="اكتب رسالتك هنا..." onkeypress="if(event.key==='Enter') sendMessage()" />
+        <button class="btn" style="width:auto;padding:0 18px" onclick="sendMessage()">إرسال</button>
+      </div>
+    </section>
+
+    <!-- 3. التصويت -->
+    <section id="view-polls" class="view">
+      <div class="section-title">📊 التصويت والنقاشات</div>
+      <div id="adminPollBox" class="card" style="display:none">
+        <h3 style="margin-bottom:10px;font-size:15px">➕ طرح تصويت جديد (إدارة)</h3>
+        <input type="text" id="pollQuestion" placeholder="سؤال التصويت..." style="margin-bottom:8px" />
+        <input type="text" id="pollOpt1" placeholder="الخيار الأول" style="margin-bottom:8px" />
+        <input type="text" id="pollOpt2" placeholder="الخيار الثاني" style="margin-bottom:8px" />
+        <input type="text" id="pollOpt3" placeholder="الخيار الثالث (اختياري)" style="margin-bottom:10px" />
+        <button class="btn" onclick="createPoll()">نشر التصويت</button>
+      </div>
+      <div id="pollsList"></div>
+    </section>
+
+    <!-- 4. الدروس والواجبات والإعلانات والاختبارات والأرشيف -->
+    <section id="view-posts" class="view">
+      <div class="section-title" id="postsTitle">📚 القسم</div>
+      <div id="adminPostBox" class="card" style="display:none">
+        <h3 style="margin-bottom:10px;font-size:15px">➕ إضافة محتوى جديد (إدارة)</h3>
+        <input type="text" id="postTitle" placeholder="العنوان أو المادة..." style="margin-bottom:8px" />
+        <textarea id="postBody" rows="3" placeholder="التفاصيل أو الشرح..." style="margin-bottom:10px"></textarea>
+        <button class="btn" onclick="createPost()">نشر</button>
+      </div>
+      <div id="postsList"></div>
+    </section>
+
+    <!-- 5. حسابي -->
+    <section id="view-profile" class="view">
+      <div class="section-title">👤 حسابي والإعدادات</div>
+      <div class="card">
+        <label style="font-size:13px;color:var(--muted);display:block;margin-bottom:6px">اسمك الظاهر في الدردشة</label>
+        <input type="text" id="userNameInput" placeholder="اكتب اسمك..." style="margin-bottom:10px" />
+        <button class="btn" onclick="saveProfile()">حفظ الاسم</button>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:8px">🛡️ وضع الإدارة (للمشرف)</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">فعّل وضع الإدارة لإضافة الدروس والواجبات والإعلانات والتصويتات وحذف الرسائل.</p>
+        <input type="password" id="adminPassInput" placeholder="رمز الإدارة (الافتراضي: 1234)" style="margin-bottom:10px" />
+        <button class="btn btn-outline" id="adminToggleBtn" onclick="toggleAdmin()">تفعيل الإدارة</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="home" onclick="switchView('home')"><span class="ico">🏠</span><span>الرئيسية</span></button>
+    <button class="nav-item" data-tab="chat" onclick="switchView('chat')"><span class="ico">💬</span><span>الدردشة</span></button>
+    <button class="nav-item" data-tab="polls" onclick="switchView('polls')"><span class="ico">📊</span><span>التصويت</span></button>
+    <button class="nav-item" data-tab="lessons" onclick="switchView('lessons')"><span class="ico">📚</span><span>الدروس</span></button>
+    <button class="nav-item" data-tab="profile" onclick="switchView('profile')"><span class="ico">☰</span><span>المزيد</span></button>
+  </nav>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, push, onValue, set, remove, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCxVmtB12dDTF_-4E2jfRMIgmhPtVC0tqA",
+      authDomain: "daftrun-b4c12.firebaseapp.com",
+      databaseURL: "https://daftrun-b4c12-default-rtdb.firebaseio.com",
+      projectId: "daftrun-b4c12",
+      storageBucket: "daftrun-b4c12.firebasestorage.app",
+      messagingSenderId: "78596517227",
+      appId: "1:78596517227:web:72dcda36b9672fb317702e"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // Guest Persistent Identity
+    let userId = localStorage.getItem('daftrun_uid');
+    if (!userId) {
+      userId = 'stu_' + Math.random().toString(36).substring(2, 10);
+      localStorage.setItem('daftrun_uid', userId);
+    }
+    let userName = localStorage.getItem('daftrun_name') || 'طالب أول متوسط';
+    let isAdmin = localStorage.getItem('daftrun_admin') === 'true';
+    let currentChannel = 'general';
+    let currentPostCategory = 'lessons';
+    let chatUnsubscribe = null;
+    let postsUnsubscribe = null;
+
+    document.getElementById('userNameInput').value = userName;
+    updateAdminUI();
+
+    window.saveProfile = () => {
+      const val = document.getElementById('userNameInput').value.trim();
+      if (val) {
+        userName = val;
+        localStorage.setItem('daftrun_name', userName);
+        alert('تم حفظ اسمك بنجاح!');
+      }
+    };
+
+    window.toggleAdmin = () => {
+      if (isAdmin) {
+        isAdmin = false;
+        localStorage.setItem('daftrun_admin', 'false');
+        updateAdminUI();
+        alert('تم إيقاف وضع الإدارة.');
+        return;
+      }
+      const pass = document.getElementById('adminPassInput').value.trim();
+      if (pass === '1234' || pass === 'admin') {
+        isAdmin = true;
+        localStorage.setItem('daftrun_admin', 'true');
+        updateAdminUI();
+        alert('تم تفعيل وضع الإدارة بنجاح!');
+      } else {
+        alert('رمز الإدارة غير صحيح.');
+      }
+    };
+
+    function updateAdminUI() {
+      document.getElementById('adminPollBox').style.display = isAdmin ? 'block' : 'none';
+      document.getElementById('adminPostBox').style.display = isAdmin ? 'block' : 'none';
+      document.getElementById('adminToggleBtn').textContent = isAdmin ? 'إيقاف وضع الإدارة' : 'تفعيل الإدارة';
+    }
+
+    const sectionTitles = {
+      lessons: '📚 الدروس والملخصات',
+      homework: '📝 الواجبات المدرسية',
+      announcements: '📢 الإعلانات والتنبيهات',
+      exams: '📅 جدول الاختبارات',
+      archive: '🗄️ الأرشيف'
+    };
+
+    window.switchView = (tab) => {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+      if (['lessons', 'homework', 'announcements', 'exams', 'archive'].includes(tab)) {
+        currentPostCategory = tab;
+        document.getElementById('postsTitle').textContent = sectionTitles[tab];
+        document.getElementById('view-posts').classList.add('active');
+        loadPosts(tab);
+      } else {
+        document.getElementById('view-' + tab).classList.add('active');
+      }
+
+      const navBtn = document.querySelector(`.nav-item[data-tab="${tab}"]`);
+      if (navBtn) navBtn.classList.add('active');
+      if (tab === 'chat') loadChat(currentChannel);
+    };
+
+    // Chat
+    window.setChannel = (ch, btn) => {
+      currentChannel = ch;
+      document.querySelectorAll('.ch-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      loadChat(ch);
+    };
+
+    function loadChat(ch) {
+      if (chatUnsubscribe) chatUnsubscribe();
+      const chatRef = ref(db, 'chats/' + ch);
+      chatUnsubscribe = onValue(chatRef, (snap) => {
+        const box = document.getElementById('chatBox');
+        box.innerHTML = '';
+        const data = snap.val();
+        if (!data) {
+          box.innerHTML = '<div class="empty-state">لا توجد رسائل في هذه القناة بعد.. ابدأ المحادثة!</div>';
+          return;
+        }
+        Object.entries(data).forEach(([key, m]) => {
+          const isMine = m.uid === userId;
+          const div = document.createElement('div');
+          div.className = 'msg' + (isMine ? ' mine' : '');
+          div.innerHTML = `
+            <div class="msg-meta">
+              <span>${m.name} ${m.admin ? '<span class="badge-admin">مشرف</span>' : ''}</span>
+              ${isAdmin ? `<button class="del-btn" onclick="deleteItem('chats/${ch}/${key}')">حذف</button>` : ''}
+            </div>
+            <div class="msg-text">${escapeHtml(m.text)}</div>
+          `;
+          box.appendChild(div);
+        });
+        box.scrollTop = box.scrollHeight;
+      });
+    }
+
+    window.sendMessage = () => {
+      const input = document.getElementById('msgInput');
+      const text = input.value.trim();
+      if (!text) return;
+      push(ref(db, 'chats/' + currentChannel), {
+        uid: userId,
+        name: userName,
+        admin: isAdmin,
+        text: text,
+        ts: Date.now()
+      });
+      input.value = '';
+    };
+
+    // Polls
+    window.createPoll = () => {
+      const q = document.getElementById('pollQuestion').value.trim();
+      const o1 = document.getElementById('pollOpt1').value.trim();
+      const o2 = document.getElementById('pollOpt2').value.trim();
+      const o3 = document.getElementById('pollOpt3').value.trim();
+      if (!q || !o1 || !o2) return alert('اكتب السؤال وخيارين على الأقل.');
+      const options = [{ text: o1, count: 0 }, { text: o2, count: 0 }];
+      if (o3) options.push({ text: o3, count: 0 });
+      push(ref(db, 'polls'), { question: q, options, ts: Date.now() });
+      document.getElementById('pollQuestion').value = '';
+      document.getElementById('pollOpt1').value = '';
+      document.getElementById('pollOpt2').value = '';
+      document.getElementById('pollOpt3').value = '';
+    };
+
+    onValue(ref(db, 'polls'), (snap) => {
+      const list = document.getElementById('pollsList');
+      const homePolls = document.getElementById('home-polls');
+      const data = snap.val();
+      if (!data) {
+        list.innerHTML = '<div class="card empty-state">لا توجد تصويتات مطروحة حالياً</div>';
+        homePolls.innerHTML = 'لا توجد تصويتات مطروحة حالياً';
+        return;
+      }
+      list.innerHTML = '';
+      const entries = Object.entries(data).reverse();
+      homePolls.innerHTML = `<strong>${escapeHtml(entries[0][1].question)}</strong>`;
+      entries.forEach(([key, p]) => {
+        const total = (p.options || []).reduce((acc, o) => acc + (o.count || 0), 0);
+        const votedIdx = localStorage.getItem('voted_' + key);
+        const card = document.createElement('div');
+        card.className = 'card';
+        let optsHtml = '';
+        (p.options || []).forEach((opt, idx) => {
+          const pct = total > 0 ? Math.round(((opt.count || 0) / total) * 100) : 0;
+          optsHtml += `
+            <div class="poll-opt" onclick="votePoll('${key}', ${idx})">
+              <div class="poll-bar" style="width:${pct}%"></div>
+              <div class="poll-opt-content">
+                <span>${escapeHtml(opt.text)} ${votedIdx == idx ? '✅' : ''}</span>
+                <span>${pct}% (${opt.count || 0})</span>
+              </div>
+            </div>
+          `;
+        });
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <strong>${escapeHtml(p.question)}</strong>
+            ${isAdmin ? `<button class="del-btn" onclick="deleteItem('polls/${key}')">حذف</button>` : ''}
+          </div>
+          ${optsHtml}
+        `;
+        list.appendChild(card);
+      });
+    });
+
+    window.votePoll = (pollKey, optIdx) => {
+      if (localStorage.getItem('voted_' + pollKey) !== null) return alert('لقد قمت بالتصويت مسبقاً.');
+      localStorage.setItem('voted_' + pollKey, optIdx);
+      runTransaction(ref(db, `polls/${pollKey}/options/${optIdx}/count`), (curr) => (curr || 0) + 1);
+    };
+
+    // Posts (Lessons, Homework, Announcements, Exams, Archive)
+    window.createPost = () => {
+      const title = document.getElementById('postTitle').value.trim();
+      const body = document.getElementById('postBody').value.trim();
+      if (!title || !body) return alert('أدخل العنوان والتفاصيل.');
+      push(ref(db, 'posts/' + currentPostCategory), { title, body, ts: Date.now() });
+      document.getElementById('postTitle').value = '';
+      document.getElementById('postBody').value = '';
+    };
+
+    function loadPosts(cat) {
+      if (postsUnsubscribe) postsUnsubscribe();
+      postsUnsubscribe = onValue(ref(db, 'posts/' + cat), (snap) => {
+        const list = document.getElementById('postsList');
+        const data = snap.val();
+        if (!data) {
+          list.innerHTML = '<div class="card empty-state">لا يوجد محتوى مضاف في هذا القسم حالياً</div>';
+          return;
+        }
+        list.innerHTML = '';
+        Object.entries(data).reverse().forEach(([key, item]) => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <strong style="color:#60a5fa;font-size:16px">${escapeHtml(item.title)}</strong>
+              ${isAdmin ? `<button class="del-btn" onclick="deleteItem('posts/${cat}/${key}')">حذف</button>` : ''}
+            </div>
+            <p style="font-size:14px;color:#e2e8f0;line-height:1.65;white-space:pre-line">${escapeHtml(item.body)}</p>
+          `;
+          list.appendChild(card);
+        });
+      });
+    }
+
+    // Home Announcements preview
+    onValue(ref(db, 'posts/announcements'), (snap) => {
+      const box = document.getElementById('home-announcements');
+      const data = snap.val();
+      if (!data) {
+        box.innerHTML = 'لا توجد إعلانات حالياً';
+        return;
+      }
+      const latest = Object.values(data).pop();
+      box.className = 'card';
+      box.innerHTML = `<strong style="color:#60a5fa">${escapeHtml(latest.title)}</strong><p style="font-size:13px;color:#cbd5e1;margin-top:4px">${escapeHtml(latest.body)}</p>`;
+    });
+
+    window.deleteItem = (path) => {
+      if (confirm('هل تريد حذف هذا العنصر؟')) remove(ref(db, path));
+    };
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+  </script>
+</body>
+</html>
