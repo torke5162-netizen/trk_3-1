@@ -3361,10 +3361,10 @@
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   OneSignalDeferred.push(async function(OneSignal) {
     await OneSignal.init({
-      appId: "cddf448c-eeef-4b75-9755-51707afcda05",
-      safari_web_id: "web.onesignal.auto.44daf2d6-544c-403f-a3b6-3ab51abe3e37",
+      appId: "cddf448c-eeef-4b75-9755-5170332b2f52",
+      safari_web_id: "web.onesignal.auto.44006684-5505-4191-91f2-286a31094e30",
       serviceWorkerParam: { scope: "/trk_3-1/" },
-      serviceWorkerPath: "trk_3-1/OneSignalSDKWorker.js",
+      serviceWorkerPath: "/trk_3-1/OneSignalSDKWorker.js",
       notifyButton: {
         enable: true,
         displayPredicate: function() {
@@ -3373,38 +3373,4 @@
       }
     });
   });
-
-  (function() {
-    const ONESIGNAL_APP_ID = "cddf448c-eeef-4b75-9755-51707afcda05";
-    const ONESIGNAL_REST_KEY = "os_v2_app_zxpujdho55fxlf2vkfyhv7g2avr4wteybkde4keamliw3yg3plphizfsqyf2nhgevuc6dcrjx5zqneohv42o6dzoyspwflnvnfrda2y";
-
-    async function sendAutoPush(title, message) {
-      try {
-        await fetch("https://api.onesignal.com/notifications", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json; charset=utf-8",
-            "Authorization": "Key " + ONESIGNAL_REST_KEY
-          },
-          body: JSON.stringify({
-            app_id: ONESIGNAL_APP_ID,
-            included_segments: ["Total Subscriptions"],
-            headings: { "ar": title, "en": title },
-            contents: { "ar": message, "en": message },
-            url: "https://torke5162-netizen.github.io/trk_3-1/"
-          })
-        });
-      } catch (err) {
-        console.error("Push error:", err);
-      }
-    }
-
-    const checkDbInterval = setInterval(() => {
-      if (window.fb && window.db) {
-        clearInterval(checkDbInterval);
-        const sections = [
-          { col: "messages", title: "رسالة جديدة في الدردشة 💬" },
-          { col: "chat", title: "رسالة جديدة في الدردشة 💬" },
-          { col: "homework", title: "واجب جديد 📚" },
-          { col: "homeworks", title: "واجب جديد 📚" },
-          { col: "announcements", title: "إ
+</script>
