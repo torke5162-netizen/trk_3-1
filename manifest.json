@@ -1,8 +1,8 @@
 {
   "name": "دفترنا | أول متوسط",
   "short_name": "دفترنا",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "https://torke5162-netizen.github.io/trk_3-1/index.html",
+  "scope": "https://torke5162-netizen.github.io/trk_3-1/",
   "display": "standalone",
   "background_color": "#0b1120",
   "theme_color": "#0b1120",
