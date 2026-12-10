@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>FullScreen</key>
+      <true/>
+      <key>IsRemovable</key>
+      <true/>
+      <key>Label</key>
+      <string>دفترنا</string>
+      <key>PayloadDescription</key>
+      <string>تطبيق دفترنا | أول متوسط</string>
+      <key>PayloadDisplayName</key>
+      <string>دفترنا</string>
+      <key>PayloadIdentifier</key>
+      <string>com.daftrun.webapp.clip</string>
+      <key>PayloadType</key>
+      <string>com.apple.webClip.managed</string>
+      <key>PayloadUUID</key>
+      <string>A1B2C3D4-E5F6-4789-9012-3456789ABCDE</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+      <key>Precomposed</key>
+      <true/>
+      <key>URL</key>
+      <string>https://torke5162-netizen.github.io/trk_3-1/dev.html</string>
+    </dict>
+  </array>
+  <key>PayloadDisplayName</key>
+  <string>تطبيق دفترنا | أول متوسط</string>
+  <key>PayloadIdentifier</key>
+  <string>com.daftrun.profile</string>
+  <key>PayloadRemovalDisallowed</key>
+  <false/>
+  <key>PayloadType</key>
+  <string>Configuration</string>
+  <key>PayloadUUID</key>
+  <string>F1E2D3C4-B5A6-4987-8765-43210FEDCBA9</string>
+  <key>PayloadVersion</key>
+  <integer>1</integer>
+</dict>
+</plist>
