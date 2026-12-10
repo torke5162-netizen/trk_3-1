@@ -5,5 +5,12 @@
   "scope": "/trk_3-1/",
   "display": "standalone",
   "background_color": "#0b1120",
-  "theme_color": "#2563eb"
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2997/2997322.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
