@@ -3356,21 +3356,38 @@
 </script>
 </body>
 </html>
-<style>
-  header, .header, .top-bar, .topbar, nav[class*="top"] {
-    padding-top: calc(env(safe-area-inset-top, 44px) + 10px) !important;
-    background-color: #0f172a !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-</style>
-
-<button id="enable-push-btn" onclick="requestAppPush()" style="position:fixed;top:115px;left:16px;z-index:2147483647;background:#2563eb;color:#fff;border:2px solid #fff;padding:10px 16px;border-radius:12px;font-weight:bold;font-size:14px;box-shadow:0 4px 15px rgba(0,0,0,0.5);">
+<button id="enable-push-btn" onclick="requestAppPush()" style="display:none;position:fixed;top:115px;left:16px;z-index:2147483647;background:#2563eb;color:#fff;border:2px solid #fff;padding:10px 16px;border-radius:12px;font-weight:bold;font-size:14px;box-shadow:0 4px 15px rgba(0,0,0,0.5);">
   🔔 تفعيل الإشعارات
 </button>
 
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
+  function isInstallLandingVisible() {
+    var txt = document.body ? document.body.innerText : "";
+    return txt.indexOf("تثبيت التطبيق للآيفون فقط") !== -1;
+  }
+
+  function updatePushBtnVisibility() {
+    var btn = document.getElementById("enable-push-btn");
+    if (!btn) return;
+    var dismissed = localStorage.getItem("daftrun_push_dismissed") === "1";
+    var granted = typeof Notification !== "undefined" && Notification.permission === "granted";
+    if (dismissed || granted || isInstallLandingVisible()) {
+      btn.style.display = "none";
+    } else {
+      btn.style.display = "block";
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", updatePushBtnVisibility);
+  document.addEventListener("click", function() {
+    setTimeout(updatePushBtnVisibility, 150);
+  });
+  var pushObserver = new MutationObserver(updatePushBtnVisibility);
+  if (document.body) {
+    pushObserver.observe(document.body, { childList: true, subtree: true, attributes: true });
+  }
+
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   OneSignalDeferred.push(async function(OneSignal) {
     try {
@@ -3381,32 +3398,27 @@
         serviceWorkerPath: "/trk_3-1/OneSignalSDKWorker.js"
       });
       if (OneSignal.Notifications.permission) {
-        document.getElementById("enable-push-btn").style.display = "none";
+        localStorage.setItem("daftrun_push_dismissed", "1");
       }
+      updatePushBtnVisibility();
     } catch (err) {
-      alert("خطأ تهيئة OneSignal: " + err.message);
+      console.error("OneSignal init error:", err);
     }
   });
 
   async function requestAppPush() {
+    localStorage.setItem("daftrun_push_dismissed", "1");
+    var btn = document.getElementById("enable-push-btn");
+    if (btn) btn.style.display = "none";
+
     try {
-      if (!("Notification" in window)) {
-        alert("الآيفون فاتح الصفحة كمتصفح عادي وليس كتطبيق شاشة رئيسية PWA.");
-        return;
-      }
-      if (!window.OneSignal) {
-        alert("مكتبة OneSignal لم تتحمل، تأكد من الشبكة أو أعد فتح التطبيق.");
-        return;
-      }
-      await window.OneSignal.Notifications.requestPermission();
-      if (window.OneSignal.Notifications.permission) {
-        document.getElementById("enable-push-btn").style.display = "none";
-        alert("تم تفعيل الإشعارات بنجاح!");
-      } else {
-        alert("حالة الإذن الحالية: " + Notification.permission);
+      if (window.OneSignal) {
+        await window.OneSignal.Notifications.requestPermission();
+      } else if ("Notification" in window) {
+        await Notification.requestPermission();
       }
     } catch (e) {
-      alert("خطأ عند طلب الإذن: " + e.message);
+      console.error("Push permission error:", e);
     }
   }
 </script>
