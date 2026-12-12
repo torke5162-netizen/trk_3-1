@@ -3356,6 +3356,10 @@
 </script>
 </body>
 </html>
+<button id="enable-push-btn" onclick="requestAppPush()" style="position:fixed;bottom:20px;left:20px;z-index:99999;background:#2563eb;color:#fff;border:none;padding:12px 18px;border-radius:12px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,0.3);display:none;">
+  🔔 تفعيل الإشعارات
+</button>
+
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
   window.OneSignalDeferred = window.OneSignalDeferred || [];
@@ -3364,13 +3368,20 @@
       appId: "cddf448c-eeef-4b75-9755-5170332b2f52",
       safari_web_id: "web.onesignal.auto.44006684-5505-4191-91f2-286a31094e30",
       serviceWorkerParam: { scope: "/trk_3-1/" },
-      serviceWorkerPath: "/trk_3-1/OneSignalSDKWorker.js",
-      notifyButton: {
-        enable: true,
-        displayPredicate: function() {
-          return OneSignal.Notifications.permission !== true;
-        }
-      }
+      serviceWorkerPath: "/trk_3-1/OneSignalSDKWorker.js"
     });
+    if (!OneSignal.Notifications.permission) {
+      document.getElementById("enable-push-btn").style.display = "block";
+    }
   });
+
+  async function requestAppPush() {
+    const OneSignal = window.OneSignal;
+    if (OneSignal) {
+      await OneSignal.Notifications.requestPermission();
+      if (OneSignal.Notifications.permission) {
+        document.getElementById("enable-push-btn").style.display = "none";
+      }
+    }
+  }
 </script>
