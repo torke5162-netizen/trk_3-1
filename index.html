@@ -3356,7 +3356,7 @@
 </script>
 </body>
 </html>
-<button id="enable-push-btn" onclick="requestAppPush()" style="position:fixed;bottom:20px;left:20px;z-index:99999;background:#2563eb;color:#fff;border:none;padding:12px 18px;border-radius:12px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,0.3);display:none;">
+<button id="enable-push-btn" onclick="requestAppPush()" style="position:fixed;top:16px;left:16px;z-index:2147483647;background:#2563eb;color:#fff;border:2px solid #fff;padding:10px 16px;border-radius:12px;font-weight:bold;font-size:14px;box-shadow:0 4px 15px rgba(0,0,0,0.5);">
   🔔 تفعيل الإشعارات
 </button>
 
@@ -3370,18 +3370,19 @@
       serviceWorkerParam: { scope: "/trk_3-1/" },
       serviceWorkerPath: "/trk_3-1/OneSignalSDKWorker.js"
     });
-    if (!OneSignal.Notifications.permission) {
-      document.getElementById("enable-push-btn").style.display = "block";
+    if (OneSignal.Notifications.permission) {
+      document.getElementById("enable-push-btn").style.display = "none";
     }
   });
 
   async function requestAppPush() {
-    const OneSignal = window.OneSignal;
-    if (OneSignal) {
-      await OneSignal.Notifications.requestPermission();
-      if (OneSignal.Notifications.permission) {
-        document.getElementById("enable-push-btn").style.display = "none";
-      }
+    if (!window.OneSignal) {
+      alert("انتظر ثانيتين واضغط مرة ثانية.");
+      return;
+    }
+    await window.OneSignal.Notifications.requestPermission();
+    if (window.OneSignal.Notifications.permission) {
+      document.getElementById("enable-push-btn").style.display = "none";
     }
   }
 </script>
